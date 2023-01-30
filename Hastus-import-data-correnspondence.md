@@ -29,48 +29,49 @@ erDiagram
     }
 
     BlockRecord {
-        string blk_int_number
-        string blk_number
-        string blk_sequence
-        string md_blk_place_start
-        string md_blk_place_end
-        string blk_route
-        string blk_prep_out_user
-        string blk_prep_in_user
-        string blk_vehicle_group
+        vuoron_sis_numero blk_int_number
+        block_number blk_number
+        nth_in_task blk_sequence
+        hastusPaikka md_blk_place_start
+        hastusPaikka md_blk_place_end
+        linja blk_route
+        valmisteluaika blk_prep_out_user
+        valmisteluaika blk_prep_in_user
+        aikataulutyyppi blk_vehicle_group
     }
 
     TripRecord {
-        string  md_vsc_contract
-        string  blk_int_number
-        string  trp_int_number
-        string  trp_number
-        string  trp_pro_typ
-        string  trp_route
-        string  trp_route_public
-        string  md_trp_via_variant
-        string  trp_time_start
-        string  trp_time_end
-        string  Duration
-        string  trp_lay_min_start
-        string  trp_lay_min_end
-        string  trp_distance
-        string  md_trp_note
-        string  md_trp_second_note
-        string  trp_direction
-        string  md_trp_vehicle_group_1
-        string  trp_veh_grp_mandatory
-        string  md_trp_vara
-        string  md_trp_lisa    }
+        liikennointisopimus md_vsc_contract
+        vuoron_sis_numero blk_int_number
+        lahdon_sis_numero trp_int_number
+        vuoron_numero trp_number
+        lahto_tyyppi trp_pro_typ
+        linja trp_route
+        naytetty_linja trp_route_public
+        varianttitunnus md_trp_via_variant
+        lahtoaika trp_time_start
+        loppuaika trp_time_end
+        kesto Duration
+        terminaaliaika trp_lay_min_start
+        elpymisaika trp_lay_min_end
+        pituus trp_distance
+        paivatyyppi md_trp_note
+        lisainfo md_trp_second_note
+        suunta trp_direction
+        kalustotyyppi md_trp_vehicle_group_1
+        kalustopakko trp_veh_grp_mandatory
+        varalahto? md_trp_vara
+        lisalahto? md_trp_lisa
+    }
 
     TripStopRecord {
-        string trp_int_number
-        string md_tstp_place
-        string tstp_stop_id
-        string md_tstp_pass_time
-        string tstp_distance
-        string md_tstp_stopcode
-        string ttp_note
+        lahdon_sis_numero trp_int_number
+        hastuspaikka md_tstp_place
+        pysakkiId tstp_stop_id
+        ohitusaika md_tstp_pass_time
+        etaisyys_edelliselta tstp_distance
+        pysakkityyppi md_tstp_stopcode
+        ajantasaustysakki? ttp_note
     }
 
     ApplicationRecord ||--|| BookingRecord : ""
@@ -132,7 +133,7 @@ sequenceDiagram
     BookingRecord->>vehicle_schedule_frame: VscSumStartDate -> validity_start
     BookingRecord->>vehicle_schedule_frame: VscSumEndDate -> validity_end
     BookingRecord->>vehicle_schedule_frame: md_vsc_controct -> sopimustiedot?
-    BookingRecord->>vehicle_schedule: md_vsc_sched_type -> päivämäärätyyppi
+    BookingRecord->>vehicle_service: md_vsc_sched_type -> päivämäärätyyppi
 
 ```
 
@@ -146,6 +147,7 @@ sequenceDiagram
     BlockRecord->>block: blk_prep_in_user -> preparing time at end
     BlockRecord->>block: blk_vehicle_group -> vehicle type (int)
     BlockRecord->>vehicle_service: blk_number -> vehicle_service_id
+    BlockRecord->>vehicle_service: blk_number -> label?
 
 ```
 
