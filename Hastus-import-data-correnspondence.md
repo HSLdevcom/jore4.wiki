@@ -60,8 +60,8 @@ erDiagram
         suunta trp_direction
         kalustotyyppi md_trp_vehicle_group_1
         kalustopakko trp_veh_grp_mandatory
-        varalahto? md_trp_vara
-        lisalahto? md_trp_lisa
+        varalahto md_trp_vara
+        lisalahto md_trp_lisa
     }
 
     TripStopRecord {
@@ -71,7 +71,7 @@ erDiagram
         ohitusaika md_tstp_pass_time
         etaisyys_edelliselta tstp_distance
         pysakkityyppi md_tstp_stopcode
-        ajantasaustysakki? ttp_note
+        ajantasaustysakki ttp_note
     }
 
     ApplicationRecord ||--|| BookingRecord : ""
