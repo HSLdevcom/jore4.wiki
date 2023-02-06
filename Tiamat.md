@@ -18,7 +18,7 @@ Tests are ran as a part of the default `mvn install` -command, but will not comp
 
 ### Database
 
-Running Tiamat requires running a Postgresql database, with a corresponding application.properties -file in the project root or set as used when building the project. A working local `application.properties` file is as follows:
+Running Tiamat requires running a Postgresql database with PostGIS, with a corresponding application.properties -file in the project root or set as used when building the project. A working local `application.properties` file is as follows:
 
 ```
 spring.jpa.database=POSTGRESQL
