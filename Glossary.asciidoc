@@ -1,59 +1,10 @@
+:toc: macro
+:toc-title:
+:toclevels: 99
+
 # Glossary
 
-<!-- START doctoc generated TOC please keep comment here to allow auto update -->
-<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-
-- [References](#references)
-- [Non-transmodel terminology of less technical subjects](#non-transmodel-terminology-of-less-technical-subjects)
-  - [Physical world](#physical-world)
-    - [Installation instruction for stop signs](#installation-instruction-for-stop-signs)
-    - [Poster frame](#poster-frame)
-    - [Break room](#break-room)
-  - [Employees](#employees)
-    - [Public transport planner](#public-transport-planner)
-    - [Transport planner](#transport-planner)
-    - [Transport researcher](#transport-researcher)
-    - [Planning assistant](#planning-assistant)
-    - [Data service coordinator](#data-service-coordinator)
-  - [Work processes](#work-processes)
-    - [Public transport target](#public-transport-target)
-    - [Trip operation plan](#trip-operation-plan)
-    - [Compensation](#compensation)
-    - [Compensation calculation](#compensation-calculation)
-    - [Route bundle contract](#route-bundle-contract)
-- [Transmodel terminology](#transmodel-terminology)
-  - [Common Concepts](#common-concepts)
-    - [Generic Point & Link MODEL](#generic-point--link-model)
-      - [Point on Link](#point-on-link)
-    - [Generic Service Calendar MODEL](#generic-service-calendar-model)
-      - [Operating Day](#operating-day)
-      - [Day Type](#day-type)
-      - [Property of Day Type](#property-of-day-type)
-  - [Network Topology Domain](#network-topology-domain)
-    - [Network Infrastructure MODEL](#network-infrastructure-model)
-      - [Infrastructure point](#infrastructure-point)
-      - [Infrastructure link](#infrastructure-link)
-    - [Route MODEL](#route-model)
-      - [Line](#line)
-      - [Route](#route)
-      - [Route Point](#route-point)
-      - [Route Link](#route-link)
-      - [Point On Route](#point-on-route)
-    - [Fixed Object MODEL](#fixed-object-model)
-      - [Stop Place](#stop-place)
-      - [Quay](#quay)
-    - [Journey / Service / Timing Pattern MODEL](#journey--service--timing-pattern-model)
-      - [Scheduled stop point](#scheduled-stop-point)
-      - [Timing Point](#timing-point)
-      - [Timing Place (not in Transmodel)](#timing-place-not-in-transmodel)
-      - [Journey Pattern](#journey-pattern)
-      - [Point in Journey Pattern](#point-in-journey-pattern)
-  - [Timing information and vehicle scheduling data domain](#timing-information-and-vehicle-scheduling-data-domain)
-    - [Vehicle Journey](#vehicle-journey)
-    - [Block](#block)
-    - [Passing Time](#passing-time)
-
-<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+toc::[]
 
 ## References
 
