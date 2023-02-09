@@ -8,8 +8,8 @@ toc::[]
 
 ## References
 
-- [Transmodel V6 hierarchy](http://www.transmodel-cen.eu/model/index.htm)
-- [Entur AS wiki](https://enturas.atlassian.net/wiki/spaces/PUBLIC/overview) (Nordic NeTEx profile)
+- http://www.transmodel-cen.eu/model/index.htm[Transmodel V6 hierarchy]
+- https://enturas.atlassian.net/wiki/spaces/PUBLIC/overview[Entur AS wiki] (Nordic NeTEx profile)
 
 ## Non-transmodel terminology of less technical subjects
 
