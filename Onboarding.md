@@ -155,7 +155,7 @@ to list the available databases in order to test database access and
 
 to quit.
 
-More information on connecting to the Jore3 test DB and troubleshooting connection problems, see the [Jore3](jore3.md) guide.
+More information on connecting to the Jore3 test DB and troubleshooting connection problems, see the [Jore3](https://github.com/HSLdevcom/jore4/wiki/Jore3) guide.
 
 ## First immersion
 
