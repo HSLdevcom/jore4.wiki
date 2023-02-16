@@ -4,6 +4,19 @@ It is not meant to document the architectural solutions as such, rather to docum
 
 This document references the [architectural risks EasyRetro board](https://easyretro.io/board/7bd0a287-133c-49dc-9935-36627d8f9c1c/6f29490c-bfa6-46a6-a400-4f48e0640a1f).
 
+2023-02-16 Architecture meeting
+-------------------------------
+
+1. How testing data is created?
+  - Currently there aer 3 different ways how the test data is populated into the database
+  - Suggested to have a uniform (simple and clear) way how this should be done
+    - GraphQL cannot define UUID of child elements when creating via it
+  - Handle reference to the common test library/builderd by using (local) NPM package management
+
+2. Reference days
+  - Reference days could be made by duplicating data from the routes database
+  - How Hastus import/export can create reference to the original journey patterns? Can a reference to the original date be kept in Hastus, so it can be used when importing the schedule back.
+  - Create a sequence diagram to clear the flow of actions when importing data from Hastus
 
 2022-11-17 Architecture meeting
 -------------------------------
