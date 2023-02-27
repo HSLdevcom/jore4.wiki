@@ -4,6 +4,12 @@ The architecture is in flux as we learn more about the design and requirements.
 
 ![Architecture diagram](https://github.com/HSLdevcom/jore4/blob/main/wiki/images/architecture.png "Architecture diagram")
 
+# Microservices
+
+High level microservice and interaction diagram:
+
+![Microservices diagram](https://www.plantuml.com/plantuml/proxy?src=https://raw.githubusercontent.com/HSLdevcom/jore4/main/wiki/images/microservices.puml)
+
 # Cloud infra
 
 This section contains initial documentation about the cloud infra, especially with regards to network layout.
