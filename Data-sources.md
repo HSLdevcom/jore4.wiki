@@ -29,7 +29,7 @@ Data license: proprietary
 ### APIs
 
 - [Digitraffic](https://www.digitraffic.fi/en/)
-- [VR IVU railML via HIA](railml.md) (intention)
+- [VR IVU railML via HIA](https://github.com/HSLdevcom/jore4/wiki/railML) (intention)
 - [High-frequency positioning (HFP)](https://digitransit.fi/en/developers/apis/4-realtime-api/vehicle-positions/) (observation)
 - [HSL background map tiles](https://digitransit.fi/en/developers/apis/3-map-api/background-map/)
 - [National Access Point for Finland](https://finap.fi/)
