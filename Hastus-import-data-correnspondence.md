@@ -128,51 +128,54 @@ Data mapping correspondencies:
 ```mermaid
 sequenceDiagram
 
-    BookingRecord->>vehicle_schedule_frame: vsc_booking -> kansion nimi
-    BookingRecord->>vehicle_schedule_frame: vsc_booking_desc -> aikataulun kuvaus
+    BookingRecord->>vehicle_schedule_frame: vsc_booking -> booking_label
+    BookingRecord->>vehicle_schedule_frame: vsc_booking_desc -> booking_description
     BookingRecord->>vehicle_schedule_frame: VscSumStartDate -> validity_start
     BookingRecord->>vehicle_schedule_frame: VscSumEndDate -> validity_end
-    BookingRecord->>vehicle_schedule_frame: md_vsc_controct -> sopimustiedot?
     BookingRecord->>vehicle_service: md_vsc_sched_type -> päivämäärätyyppi
 
-```
-
-```mermaid
-sequenceDiagram
-
-    BlockRecord->>block: md_blk_place_start -> start hastus place?
-    BlockRecord->>block: md_blk_place_end -> end hastus place?
-    BlockRecord->>block: blk_route -> main line
-    BlockRecord->>block: blk_prep_out_user -> preparing time at start
-    BlockRecord->>block: blk_prep_in_user -> preparing time at end
-    BlockRecord->>block: blk_vehicle_group -> vehicle type (int)
-    BlockRecord->>vehicle_service: blk_number -> vehicle_service_id
-    BlockRecord->>vehicle_service: blk_number -> label?
+    BookingRecord->>vehicle_schedule_frame: md_vsc_controct -> sopimustiedot TODO?
 
 ```
 
 ```mermaid
 sequenceDiagram
 
-    TripRecord->>vehicle_journey: md_vsc_contract -> sopimustiedot?
-    TripRecord->>vehicle_journey: trp_number -> lähdön numero
-    TripRecord->>vehicle_journey: trp_pro_typ -> lähdön tyyppi
-    TripRecord->>vehicle_journey: trp_route -> line
-    TripRecord->>vehicle_journey: trp_route_public -> line displayed name
-    TripRecord->>vehicle_journey: md_trp_via_variant -> route via variant
-    TripRecord->>vehicle_journey: trp_time_start -> start time
-    TripRecord->>vehicle_journey: trp_time_end -> end time
-    TripRecord->>vehicle_journey: Duration -> duration
-    TripRecord->>vehicle_journey: trp_lay_min_start
-    TripRecord->>vehicle_journey: trp_lay_min_end
-    TripRecord->>vehicle_journey: trp_distance -> total distance
-    TripRecord->>vehicle_journey: md_trp_note -> day type note
-    TripRecord->>vehicle_journey: md_trp_second_note -> trip note 2?
-    TripRecord->>vehicle_journey: trp_direction -> direction
-    TripRecord->>vehicle_journey: md_trp_vehicle_group_1 -> vehicle type
-    TripRecord->>vehicle_journey: trp_veh_grp_mandatory -> is vehicle type mandatory
-    TripRecord->>vehicle_journey: md_trp_vara -> varalähtö?
-    TripRecord->>vehicle_journey: md_trp_lisa -> lisälähtö?
+    BlockRecord->>block: blk_prep_out_user -> finishing_time
+    BlockRecord->>block: blk_prep_in_user -> preparing_time
+    BlockRecord->>block: blk_vehicle_group -> vehicle_type
+    BlockRecord->>vehicle_service: blk_number -> name_i18n
+
+    BlockRecord->>metadata: md_blk_place_start -> start hastus place?
+    BlockRecord->>metadata: md_blk_place_end -> end hastus place?
+    BlockRecord->>metadata: blk_route -> main line
+
+```
+
+```mermaid
+sequenceDiagram
+
+    TripRecord->>vehicle_journey: trp_route_public -> displayed_name
+    TripRecord->>vehicle_journey: trp_lay_min_start -> turnaround_time
+    TripRecord->>vehicle_journey: trp_lay_min_end -> layover_time
+    TripRecord->>vehicle_journey: md_trp_vehicle_group_1 -> vehicle_type
+    TripRecord->>vehicle_journey: trp_veh_grp_mandatory -> is_vehicle_type_mandatory
+    TripRecord->>vehicle_journey: md_trp_vara -> is_backup_journey
+    TripRecord->>vehicle_journey: md_trp_lisa -> is_extra_journey
+
+    TripRecord->>vehicle_journey: md_vsc_contract -> sopimustiedot TODO?
+
+    TripRecord->>metadata: trp_number -> lähdön numero
+    TripRecord->>metadata: trp_pro_typ -> lähdön tyyppi
+    TripRecord->>metadata: trp_route -> line
+    TripRecord->>metadata: md_trp_via_variant -> route via variant
+    TripRecord->>metadata: trp_time_start -> start time
+    TripRecord->>metadata: trp_time_end -> end time
+    TripRecord->>metadata: Duration -> duration
+    TripRecord->>metadata: trp_distance -> total distance
+    TripRecord->>metadata: md_trp_note -> day type note
+    TripRecord->>metadata: md_trp_second_note -> trip note 2?
+    TripRecord->>metadata: trp_direction -> direction
 
 ```
 
@@ -180,7 +183,7 @@ sequenceDiagram
 sequenceDiagram
 
     TripStopRecord->>timetabled_passing_time: md_tstp_place -> hastuspaikka
-    TripStopRecord->>timetabled_passing_time: tstp_stop_id -> stop id
+    TripStopRecord->>timetabled_passing_time: tstp_stop_id -> stop_id
     TripStopRecord->>timetabled_passing_time: md_tstp_pass_time -> arrival_time
     TripStopRecord->>timetabled_passing_time: tstp_distance -> distance from previous stop
     TripStopRecord->>timetabled_passing_time: md_tstp_stopcode -> pysäkin tyyppi
