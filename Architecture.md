@@ -8,7 +8,7 @@ The architecture is in flux as we learn more about the design and requirements.
 
 High level microservice and interaction diagram:
 
-![Microservices diagram](https://www.plantuml.com/plantuml/proxy?src=https://raw.githubusercontent.com/HSLdevcom/jore4/main/wiki/images/microservices.puml)
+![Microservices diagram](https://www.plantuml.com/plantuml/proxy?cache=no&src=https://raw.githubusercontent.com/HSLdevcom/jore4/main/wiki/images/microservices.puml)
 
 ## [Digiroad importer](https://github.com/HSLdevcom/jore4-digiroad-import)
 
