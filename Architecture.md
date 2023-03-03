@@ -52,10 +52,19 @@ Provides GraphQL endpoint for other microservices and the UI to read and write t
 
 Provides integration between JORE4 and Hastus, communicates with JORE4 through Hasura. Exports JORE4 route data to a file format recognized by Hastus. Imports timetable data by ingesting the file exported from Hastus. Provides endpoints for the UI to trigger exporting routes and importing timetables
 
-## [jore4-ui](https://github.com/HSLdevcom/jore4-ui)
-## [jore4-mbtiles-server](https://github.com/HSLdevcom/jore4-mbtiles-server)
+## [JORE4 UI](https://github.com/HSLdevcom/jore4-ui)
 
+Provides user interface for HSL planners to see and modify routes', stops', timetables', etc. data. Gives a transparent view of all the modules which are otherwise logically separated (Routes and Lines, Timetables, Stop Registry, etc).
 
+- Uses Mapbox tile server to provide tiles for the map views.
+- Uses Map-matching server to draw route geometries on the map.
+- Uses Hastus importer-exporter to export routes and import timetables from Hastus.
+- Uses Auth backend for authenticating the user and retrieving its basic information.
+- Uses Hasura to see and modify see and modify routes', stops', timetables', etc. data.
+
+## [Mapbox tile server](https://github.com/HSLdevcom/jore4-mbtiles-server)
+
+Hosts the mapbox tiles provided by the Digiroad import service
 
 # Cloud infra
 
