@@ -132,3 +132,6 @@
 
 ## 2023-01-31
 ![Retrospective board](https://github.com/HSLdevcom/jore4/blob/main/wiki/images/Retro_310123.png "Retrospective board")
+
+## 2023-01-31
+![Retrospective board](https://github.com/HSLdevcom/jore4/blob/main/wiki/images/Retro_280223.png "Retrospective board")
