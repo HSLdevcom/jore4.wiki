@@ -4,6 +4,35 @@ It is not meant to document the architectural solutions as such, rather to docum
 
 This document references the [architectural risks EasyRetro board](https://easyretro.io/board/7bd0a287-133c-49dc-9935-36627d8f9c1c/6f29490c-bfa6-46a6-a400-4f48e0640a1f).
 
+2023-03-09 Architecture meeting
+-------------------------------
+
+1. Logging needs:
+  - We currently have no uniform logging across our services and no monitoring
+  - Azure logging is preferred by HSL
+  - Datadog logging suggested by Vincit devops
+  - We should most likely use Azure services to store logs and monitor services
+
+2. Use `pgaudit`?
+  - Should be used in the future, but currently low priority.
+
+3. Hasura generic and HSL migrations.
+  - Managing generic and HSL migrations and metadata is cumbersome in its current implementation
+  - Should we switch to using git branches to split these?
+    - No
+
+4. Linking vehicle schedule frames to journey patterns, should a direct reference added to the timetables database
+  - Add as a array field or a relation table
+    - Use a relation table
+
+Action points:
+  - Add azure agent to front
+  - Add log analytics API key to back and front. Back one is stored in data vault
+  - Connect azure agent to Hasura
+    - https://hasura.io/docs/latest/observability/integrations/azure-monitor/
+  - Study how Java services can log to azure monitoring
+    - https://learn.microsoft.com/en-us/azure/azure-monitor/app/java-standalone-arguments
+
 2023-02-16 Architecture meeting
 -------------------------------
 
