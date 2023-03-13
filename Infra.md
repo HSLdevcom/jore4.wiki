@@ -17,6 +17,12 @@ Note: there's a githuw workflow in the jore4-flux repository that checks for doc
 
 ## Docker bundle in e2e tests
 
+When a microservice (e.g. jore4-ui) has changes and a pull request is created, the following github workflow is executed:
+- A new version of the jore4-ui docker image gets built and pushed to Docker Hub.
+- The workflow downloads the latest stable version of the docker bundle from the jore4-tools repository.
+- The docker bundle gets patched and the newly created version of the jore4-ui image is used in place of the version set in the docker bundle.
+- We run the e2e tests in this patched setup, thus verify that the new jore4-ui version is compatible with the rest of the microservices.
+
 ![Docker bundle in e2e tests](https://www.plantuml.com/plantuml/proxy?src=https://raw.githubusercontent.com/HSLdevcom/jore4/main/wiki/images/docker-bundle-e2e-flow.puml)
 
 ## Docker bundle in local development
