@@ -27,4 +27,6 @@ When a microservice (e.g. jore4-ui) has changes and a pull request is created, t
 
 ## Docker bundle in local development
 
+The docker bundle is also a good solution if you wish to reuse the existing docker images for dependencies when you are developing your own microservice. See the [jore4-tools](https://github.com/HSLdevcom/jore4-tools#download-docker-bundlesh) repository on how to download the bundle and pin microservice versions on demand.
+
 ![Docker bundle in local development](https://www.plantuml.com/plantuml/proxy?src=https://raw.githubusercontent.com/HSLdevcom/jore4/main/wiki/images/docker-bundle-local-development-flow.puml)
