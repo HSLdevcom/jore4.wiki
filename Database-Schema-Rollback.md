@@ -3,6 +3,9 @@
 This page describes how to roll back an existing database's data and schema to a previous version
 
 Draft:
+- should create a backup from the current state and memorized where the current flux branch is
+- should remind that we have multiple logical databases
+- should remind that mapmatchingdb is not in scope of this guide as it's a separate instance, running in docker and not backed up at all as it's stateless and gets its data populated at runtime from the blob storage
 - set env branch to previous commit with desired schema migrations
 - mention how repeatable migrations work
 - mention how to manually run down migrations in running hasura containers
