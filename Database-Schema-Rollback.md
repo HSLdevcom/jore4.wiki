@@ -13,3 +13,4 @@ Draft:
 - could just run the proper down migrations manually, from e.g. DBeaver
 - should mention where to find info on connecting to database (VPN, bastion host up, where the db secrets are found from)
 - where to find db backups in azure (mention retention date)
+- how to restore: https://learn.microsoft.com/en-us/azure/postgresql/flexible-server/how-to-restore-server-portal
