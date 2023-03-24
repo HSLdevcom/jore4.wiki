@@ -14,3 +14,4 @@ Draft:
 - should mention where to find info on connecting to database (VPN, bastion host up, where the db secrets are found from)
 - where to find db backups in azure (mention retention date)
 - how to restore: https://learn.microsoft.com/en-us/azure/postgresql/flexible-server/how-to-restore-server-portal
+- restore creates new instance, let's say with name X. Have to set hsl-jore4-public-db-hostname to point at new instance. Should restart all pods that use database (e.g. from UI), currently at least: jore4-hasura, jore4-jore3-importer, jore4-auth
