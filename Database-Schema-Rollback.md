@@ -1,6 +1,28 @@
 # Database Rollback
 
-This page describes how to roll back an existing database's data and schema to a previous version
+This page describes how to back up and how to restore the JORE4 database's data and schema to a previous version.
+
+Note that this how-to is only concerning the Azure Database for PostgreSQL (flexible server) instance. Other databases, like jore4-mapmatchingdb are not considered in this article (Anyway, jore4-mapmatchingdb is a stateless container and is filled up with data on start-up from the blob storage, thus no need to back up).
+
+## How to back up
+
+### Azure, automatically
+
+Azure automatically creates a full snapshot of the database once a day. These snapshots by default are retained for a week (for production it's set to 30 days). Also the transaction logs are stored, so it's possible to restore a version of the database in any point of time (PITR). Read more about backups and restoring at [azure](https://learn.microsoft.com/en-us/azure/postgresql/flexible-server/concepts-backup-restore)
+
+### Azure, manually
+
+In theory it's possible to manually create a snapshot of the current database in Azure with Backup Center. I tested it however and it only seemed to work with single-server PostgreSQL only. Anyway, the PITR restore should work for almost all of the cases.
+
+### pg_dump, manually
+
+You could manually create a dump of the logical databases within the Azure PostgreSQL instance using the [pg_dump](https://www.postgresql.org/docs/current/app-pgdump.html) tool. Remember that:
+- You should be connected to VPN (or from office IPs)
+- You should use the bastion host to create a tunnel to the database
+- Currently we have networkdb, timetablesdb, authdb and jore3importerdb logical databases. You probably want to back up at least networkdb and timetablesdb, but in some cases it's good to preserve the staging table fore jore3 importer or the auth session information.
+
+## How to restore
+
 
 Draft:
 - should create a backup from the current state and memorized where the current flux branch is
