@@ -23,6 +23,13 @@ You could manually create a dump of the logical databases within the Azure Postg
 
 ## How to restore
 
+The instructions below uses the `prod` environment as an example. The same instructions work also with other environments.
+
+First rule of doing anything major with the database (including restoring an older version) is to create a backup. In this case, you should:
+- jot down the exact UTC date and time before you start messing with the database, to be able to use the point in time restore (PITR)
+  - if you are paranoid, you could also create backups of the logical databases with `pg_dump` (see above)
+- take note of the commit hash in `jore4-flux` repository for the `prod` branch to know that exactly which `jore4-hasura` version is deployed at the time. Hasura has the migrations that define that current database schema.
+  - if you are paranoid and don't trust that the same Hasura version is deployed and running in Kubernetes as the one marked in `jore4-flux`, you should check what docker image is running from `jore4-hasura` (e.g. by checking `hsl-jore4-prod-cluster` / Workloads / `jore4-hasura`)
 
 Draft:
 - should create a backup from the current state and memorized where the current flux branch is
