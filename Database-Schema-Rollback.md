@@ -15,3 +15,4 @@ Draft:
 - where to find db backups in azure (mention retention date)
 - how to restore: https://learn.microsoft.com/en-us/azure/postgresql/flexible-server/how-to-restore-server-portal
 - restore creates new instance, let's say with name X. Have to set hsl-jore4-public-db-hostname to point at new instance. Should restart all pods that use database (e.g. from UI), currently at least: jore4-hasura, jore4-jore3-importer, jore4-auth
+- can restore any version of a database using PITR (should write down correct time before restoration happens and/or create pg_dump from all logical databases (networkdb, timetablesdb, jore3importerdb, authdb, etc)
