@@ -30,3 +30,11 @@ When a microservice (e.g. jore4-ui) has changes and a pull request is created, t
 The docker bundle is also a good solution if you wish to reuse the existing docker images for dependencies when you are developing your own microservice. See the [jore4-tools](https://github.com/HSLdevcom/jore4-tools#download-docker-bundlesh) repository on how to download the bundle and pin microservice versions on demand.
 
 ![Docker bundle in local development](https://www.plantuml.com/plantuml/proxy?src=https://raw.githubusercontent.com/HSLdevcom/jore4/main/wiki/images/docker-bundle-local-development-flow.puml)
+
+## Autoupdate HTTPS certificate
+
+![Autoupdate HTTPS certificate](https://www.plantuml.com/plantuml/proxy?src=https://raw.githubusercontent.com/HSLdevcom/jore4/main/wiki/images/azure-certificate-update-flow.puml)
+
+asc -> kv : "star-jore-hsl-fi-certificate" App Service Certificate is automatically renewed by Azure and pushed to hsl-jore4-common-vault as secret "star-jore-hsl-fi-certificate". In case it already exists, it gets updated.
+kv -> appgw : when appgw is created, the play-configure-certificate playbook is used to create a "hsl-jore4-[env]-cert" certificate within application gateway. It points to the key-vault secret "star-jore-hsl-fi-certificate", so when it is updated, the appgw certificate is also updated automatically.
+ingress -> appgw : ingress tells the appgw that which certificate is to be used for the given hostname.
