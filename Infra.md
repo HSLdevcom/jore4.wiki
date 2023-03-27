@@ -33,8 +33,18 @@ The docker bundle is also a good solution if you wish to reuse the existing dock
 
 ## Autoupdate HTTPS certificate
 
-![Autoupdate HTTPS certificate](https://www.plantuml.com/plantuml/proxy?src=https://raw.githubusercontent.com/HSLdevcom/jore4/main/wiki/images/azure-certificate-update-flow.puml)
+We are using an [App Service Certificate](https://learn.microsoft.com/en-us/azure/app-service/configure-ssl-certificate) to provide us with SSL certificate for the HTTPS communication. This is a "star" certificate, works for the `*.jore.hsl.fi` domain. App Service Certificates are renewed by Azure automatically, the latest version is always stored in the associated key-vault (`hsl-jore4-common` / `star-jore-hsl-fi-certificate`)
 
-asc -> kv : "star-jore-hsl-fi-certificate" App Service Certificate is automatically renewed by Azure and pushed to hsl-jore4-common-vault as secret "star-jore-hsl-fi-certificate". In case it already exists, it gets updated.
-kv -> appgw : when appgw is created, the play-configure-certificate playbook is used to create a "hsl-jore4-[env]-cert" certificate within application gateway. It points to the key-vault secret "star-jore-hsl-fi-certificate", so when it is updated, the appgw certificate is also updated automatically.
-ingress -> appgw : ingress tells the appgw that which certificate is to be used for the given hostname.
+Preliminary configurations:
+
+- The `play-configure-certificate` playbook in `jore4-deploy` creates a Certificate (`hsl-jore4-prod-cert`) entity within the `hsl-jore4-prod-appgw` and associates it with the `star-jore-hsl-fi-certificate` secret in the key-vault.
+- The `hsl-jore4-prod` Kubernetes ingress uses [AGIC](https://learn.microsoft.com/en-us/azure/application-gateway/ingress-controller-overview) to automatically configure the Application Gateway whenever the ingress rules change. For this scenario, it tells the `hsl-jore4-prod-appgw` Application Gateway that the `hsl-jore4-prod-cert` should be used for the HTTPS listeners.
+
+The certificate auto-update process goes as follows:
+
+1. The App Service Certificate (`star-jore-hsl-fi-certificate`) gets automatically updated by Azure
+2. Its value gets automatically pushed to the key-vault secret (`star-jore-hsl-fi-certificate`), as a new value
+3. The preconfigured Application Gateway (`hsl-jore4-prod-appgw`) keeps polling the key-vault every 4 hours to see if there's a new value in the secret. When there's a new one, it's value is updated to the AppGW Certficiate `hsl-jore4-prod-cert`.
+4. The value of the `hsl-jore4-prod-cert` gets updated in the HTTPS listeners.
+
+![Autoupdate HTTPS certificate](https://www.plantuml.com/plantuml/proxy?src=https://raw.githubusercontent.com/HSLdevcom/jore4/main/wiki/images/azure-certificate-update-flow.puml)
