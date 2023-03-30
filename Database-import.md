@@ -90,6 +90,7 @@ GRANT CREATE ON DATABASE timetablesdb TO dbhasuradev;
 \c timetablesdb
 CREATE EXTENSION IF NOT EXISTS pgcrypto;
 CREATE EXTENSION IF NOT EXISTS btree_gist;
+ALTER DATABASE timetablesdb SET intervalstyle = 'iso_8601';
 ```
 
 9. Scale the amount of hasura instances in the cloud environment to 1. This will start a single hasura instance to run all migrations needed to import the data (see step 5).
