@@ -138,3 +138,9 @@
 
 ## 2023-03-14
 ![Retrospective board](https://github.com/HSLdevcom/jore4/blob/main/wiki/images/retro_140323.png "Retrospective board")
+
+## 2023-03-28
+![Retrospective board](https://github.com/HSLdevcom/jore4/blob/main/wiki/images/retro_280323.png "Retrospective board")
+
+## 2023-04-11
+![Retrospective board](https://github.com/HSLdevcom/jore4/blob/main/wiki/images/retro_110423.png "Retrospective board")
