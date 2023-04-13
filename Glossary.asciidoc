@@ -64,7 +64,7 @@ toc::[]
 
 * In Finnish: _Lähtöketju_
 * Operator's plan on how their buses (phyical vehicles) run trips HSL has ordered them to run.
-* Practically a CSV file uploaded by operator to LIJ
+* Practically a CSV file uploaded by operator to LIJ (Lippu- ja Informaatiojärjestelmä)
 
 #### Compensation
 
