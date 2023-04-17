@@ -47,14 +47,12 @@ SET session_replication_role = replica;
 
 6. Uninstall flux from the kubernetes cluster of the cloud environment, into which you are about to import the dump. This is needed to keep hasura and the jore3-importer from being restarted immediately, because we will need to shut them down for some time.
 
-   For example, to uninstall flux from the dev environment, run the following lines in the flux repository directory:
+   For example, to uninstall flux from the dev environment, run the following lines in the flux repository directory (the command to uninstall the `flux-system` namespace may need to be run twice for it to actually finish without leaving unfinished processes behind):
 
 ```
 ./kubernetes.sh login dev
 flux uninstall --namespace=flux-system
 ```
-
-    The command to uninstall the `flux-system` namespace may need to be run twice for it to actually finish.
 
 
 7. Scale the amount of hasura and jore3-importer instances to 0 in the cloud environment into which the dump should be imported. We need to do this in order to be able to re-create the database(s) for the import (cannot drop databases which have clients connected).
