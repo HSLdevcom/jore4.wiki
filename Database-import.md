@@ -54,6 +54,7 @@ SET session_replication_role = replica;
 flux uninstall --namespace=flux-system
 ```
 
+The command to uninstall the `flux-system` namespace may need to be run twice for it to actually finish.
 
 
 7. Scale the amount of hasura and jore3-importer instances to 0 in the cloud environment into which the dump should be imported. We need to do this in order to be able to re-create the database(s) for the import (cannot drop databases which have clients connected).
