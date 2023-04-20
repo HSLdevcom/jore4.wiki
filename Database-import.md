@@ -10,7 +10,27 @@ This document should outline how to import a database dump, which has possibly b
 
    Another scenario for the procedure outlined here could be the import of jore3-importer data, which was created on your local machine. In this case, you should replace host and port to match the database in which the jore3 import was created.
 ```
-pg_dump --data-only --no-owner --exclude-schema=hdb_catalog -F c -f dump.dump -h localhost -p 10432 -U dbadmindev jore4dev
+pg_dump \
+ --file dump.dump \
+ --host localhost \
+ --port 10432 \
+ --dbname jore4dev \
+ --username dbadmindev \
+ --format=c \
+ --blobs \
+ --data-only \
+ --no-owner \
+ --schema=infrastructure_network \
+ --schema=internal_service_pattern \
+ --schema=journey_pattern \
+ --schema=route \
+ --schema=service_pattern \
+ --schema=timing_pattern \
+ --exclude-table=infrastructure_network.direction \
+ --exclude-table=infrastructure_network.external_source \
+ --exclude-table=route.direction \
+ --exclude-table=route.type_of_line
+
 pg_dump --data-only --no-owner --exclude-schema=hdb_catalog -F c -f ttdump.dump -h localhost -p 10432 -U dbadmindev timetablesdb
 ```
 
