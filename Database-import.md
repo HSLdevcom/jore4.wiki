@@ -83,6 +83,7 @@ CREATE EXTENSION IF NOT EXISTS pgcrypto;
 CREATE EXTENSION IF NOT EXISTS postgis;
 CREATE EXTENSION IF NOT EXISTS btree_gist;
 GRANT CREATE ON DATABASE jore4dev TO dbhasuradev;
+GRANT dbjore3importerdev TO dbhasuradev;
 GRANT dbhasuradev TO dbadmindev;
 DROP DATABASE timetablesdb;
 CREATE DATABASE timetablesdb;
