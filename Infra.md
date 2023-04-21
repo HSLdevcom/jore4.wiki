@@ -11,7 +11,7 @@ The docker bundle is generated based on the `common.yaml` and `e2e.yaml` value f
 - Call the `./development.sh generate` script to generate the docker-compose.yml and external secret files.
 - Commit the changes to the jore4-flux repository, the CI automation will create a tar.gz file and store it at the jore4-tools repository as a release.
 
-Note: there's a githuw workflow in the jore4-flux repository that checks for docker image changes in Docker Hub once an hour. If there are any new image versions, it will automatically update the `common.yaml` values file, generate a new bundle and create a pull request with these changes.
+Note: there's a github workflow in the jore4-flux repository that checks for docker image changes in Docker Hub once an hour. If there are any new image versions, it will automatically update the `common.yaml` values file, generate a new bundle and create a pull request with these changes.
 
 ![Auto-update docker bundle](https://www.plantuml.com/plantuml/proxy?src=https://raw.githubusercontent.com/HSLdevcom/jore4/main/wiki/images/docker-bundle-update-flow.puml)
 
