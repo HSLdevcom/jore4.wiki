@@ -1,4 +1,4 @@
-# Jore4 Roadmap
+# Jore4 Roadmap, Current roadmap can be found in Azure Devops
 ## 2023: Release 1 (buses)
 
 * UI/UX design
