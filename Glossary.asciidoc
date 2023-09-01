@@ -329,7 +329,7 @@ This is a generic wrapper for a given route's timetables for a given day type. F
 
 #### Timetabled Passing Time
 
-* In Finnish: _?_
+* In Finnish: _Välipisteaika_, also sometimes _pysäkin ohitusaika_
 * In Hastus: _Pysäkin ohitusaika_
 
 #### Passing Time
