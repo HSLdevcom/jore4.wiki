@@ -297,7 +297,7 @@ In Jore 4, all points in the journey pattern are scheduled stop points. The attr
 
 #### Vehicle Service
 
-* In Finnish: _Aikataulukaavio_ or just _kaavio_
+* In Finnish: _?_
 * In Jore 3: N/A
 * In NeTEx: ?
 
@@ -309,7 +309,7 @@ Consists of one or more weekdays. Eg. *Saturday* or *Monday-Friday*
 
 #### Block
 
-* In Finnish: _Autokierto_
+* In Finnish: _?_
 * In Jore 3 / Hastus: _Autokierto_, also sometimes called _vuoro_
 * In NeTEx: Part 2 - 8.2.2.1.1
 
@@ -329,7 +329,7 @@ This is a generic wrapper for a given route's timetables for a given day type. F
 
 #### Timetabled Passing Time
 
-* In Finnish: _Pysäkkiaika_
+* In Finnish: _?_
 * In Hastus: _Pysäkin ohitusaika_
 
 #### Passing Time
