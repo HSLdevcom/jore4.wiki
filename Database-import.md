@@ -57,11 +57,11 @@ SET session_replication_role = replica;
 
 
 
-5. If needed, deploy the correct version of hasura in the cloud environment, into which the dump should be imported later. The correct version is that one, whose migrations match the state of the dumps you want to import.
+5. If needed, deploy the correct version of Hasura in the cloud environment, into which the dump should be imported later. The correct version is that one, whose migrations match the state of the dumps you want to import.
 
    For this you can simply create a matching flux configuration, which can be pushed to the appropriate branch of the jore4-flux repository.
 
-   It is not important if this version of hasura will start correctly at this stage, since we are about to kill all hasura instances anyway. Deploying the correct version now will only ensure the right version will be started at a later stage. 
+   It is not important if this version of Hasura will start correctly at this stage, since we are about to kill all Hasura instances anyway. Deploying the correct version now will only ensure the right version will be started at a later stage. 
 
 
 
@@ -80,7 +80,7 @@ The uninstallation of `flux-system` namespace often needs to be run twice so tha
 flux uninstall --namespace=flux-system
 ```
 
-7. Scale the amount of hasura and jore3-importer instances to 0 in the cloud environment into which the dump should be imported. We need to do this in order to be able to re-create the database(s) for the import (cannot drop databases which have clients connected).
+7. Scale the amount of Hasura, jore3-importer and timetables-api instances to 0 in the cloud environment into which the dump should be imported. We need to do this in order to be able to re-create the database(s) for the import (cannot drop databases which have clients connected).
 
    In case you use a VPN to access the kubernetes cluster, make sure the connections to the cluster are actually routed through the VPN. If needed, add a route manually, e.g.:
 
@@ -88,7 +88,7 @@ flux uninstall --namespace=flux-system
 sudo route add -host hsl-jore4-dev-cluster-dns-e2451442.hcp.westeurope.azmk8s.io dev tun0
 ```
 
-   Then use a tool of your choice (kubectl or Lens ui) to scale the deployments of importer and hasura both to 0 instances.
+   Then use a tool of your choice (kubectl or Lens ui) to scale the deployments of importer and Hasura both to 0 instances.
 
 
 
@@ -117,11 +117,11 @@ CREATE EXTENSION IF NOT EXISTS btree_gist;
 ALTER DATABASE timetablesdb SET intervalstyle = 'iso_8601';
 ```
 
-9. Scale the amount of hasura instances in the cloud environment to 1. This will start a single hasura instance to run all migrations needed to import the data (see step 5).
+9. Scale the amount of Hasura instances in the cloud environment to 1. This will start a single Hasura instance to run all migrations needed to import the data (see step 5).
 
    Wait and check that the instance starts correctly and is healthy. This means all migrations have been run correctly.
 
-   Next, scale the amount of hasura instances back to 0, effectively killing the instance created previously. Now the cloud environment's database contains the freshly created databases with the correct migrations run.
+   Next, scale the amount of Hasura instances back to 0, effectively killing the instance created previously. Now the cloud environment's database contains the freshly created databases with the correct migrations run.
 
 
 
@@ -136,7 +136,7 @@ psql -h localhost -p 10432 -U dbadmindev -d timetablesdb < ttdump.sql
 
 
 
-11. Re-install flux on the cloud environment's kubernetes cluster. This will restart the hasura and jore3-importer instances.
+11. Re-install flux on the cloud environment's kubernetes cluster. This will restart the Hasura and jore3-importer instances.
 
     Run the following commands in the jore4-flux repository's directory:
 
@@ -146,4 +146,4 @@ flux install --namespace=flux-system
 
 
 
-12. In case the dumps were created by the jore3-importer and used older database schemas, you may now deploy a new version of hasura in the cloud environment in order to migrate the imported data to a newer schema.
+12. In case the dumps were created by the jore3-importer and used older database schemas, you may now deploy a new version of Hasura in the cloud environment in order to migrate the imported data to a newer schema.
