@@ -141,8 +141,8 @@ sequenceDiagram
 ```mermaid
 sequenceDiagram
 
-    BlockRecord->>block: blk_prep_out_user -> finishing_time
-    BlockRecord->>block: blk_prep_in_user -> preparing_time
+    BlockRecord->>block: blk_prep_out_user -> preparing_time
+    BlockRecord->>block: blk_prep_in_user -> finishing_time
     BlockRecord->>block: blk_vehicle_group -> vehicle_type
     BlockRecord->>vehicle_service: blk_number -> name_i18n
 
