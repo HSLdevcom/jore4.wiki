@@ -115,6 +115,12 @@ GRANT CREATE ON DATABASE timetablesdb TO dbhasuradev;
 CREATE EXTENSION IF NOT EXISTS pgcrypto;
 CREATE EXTENSION IF NOT EXISTS btree_gist;
 ALTER DATABASE timetablesdb SET intervalstyle = 'iso_8601';
+\c stopdb
+CREATE EXTENSION IF NOT EXISTS postgis WITH SCHEMA public;
+CREATE EXTENSION IF NOT EXISTS pg_trgm WITH SCHEMA public;
+CREATE SCHEMA topology;
+ALTER SCHEMA topology OWNER TO tiamat;
+CREATE EXTENSION IF NOT EXISTS postgis_topology WITH SCHEMA topology;
 ```
 
 9. Scale the amount of Hasura instances in the cloud environment to 1. This will start a single Hasura instance to run all migrations needed to import the data (see step 5).
