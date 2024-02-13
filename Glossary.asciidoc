@@ -217,7 +217,7 @@ Links a `route point` with a `route`. The `order` attribute defines the order in
 ##### Stop Place
 
 * In Finnish: _Pysähdyspaikka (fyysinen)_
-* In Jore 3: _Pysäkkialue_ or _Terminaali_
+* In Jore 3: _Pysäkkialue_ or _Terminaali_ or _Pysäkki_
 * In NeTEx: Part 1 - 8.5.4, 8.5.4.5.1
 * Examples: a rail way terminal, two bus stops on the opposite sides of the road
 
@@ -231,7 +231,7 @@ A physical place, region or structure where vehicles may stop.
 * In Jore 3: _Pysäkki_
 * In NeTEx: Part 1 - 8.5.4.5.6
 
-> NeTEx: "A place such as platform, stance, or quayside where passengers have access to PT vehicles, Taxi, cars or other means of transportation. A QUAY may serve one or more VEHICLE STOPPING PLACEs and be associated with one or more STOP POINTS."
+> NeTEx: "A part of StopPlace where passengers can board or disembark a vehicle. A place such as platform, stance, or quayside where passengers have access to PT vehicles, Taxi, cars or other means of transportation. A QUAY may serve one or more VEHICLE STOPPING PLACEs and be associated with one or more STOP POINTS. Quays do not have their own names. This information is inherited from the parent StopPlace."
 
 #### Journey / Service / Timing Pattern MODEL
 
